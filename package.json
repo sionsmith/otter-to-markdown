@@ -1,0 +1,48 @@
+{
+  "name": "otter-to-markdown",
+  "version": "1.0.0",
+  "description": "Sync Otter.ai meeting transcripts and summaries as structured Markdown files committed to a GitHub repository.",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "otter",
+    "otter-ai",
+    "meeting-notes",
+    "github-actions",
+    "transcripts",
+    "automation"
+  ],
+  "author": "bear@oso.sh",
+  "license": "MIT",
+  "dependencies": {
+    "@actions/core": "^3.0.0",
+    "axios": "^1.7.7",
+    "axios-cookiejar-support": "^5.0.5",
+    "dotenv": "^17.2.3",
+    "gray-matter": "^4.0.3",
+    "tough-cookie": "^5.1.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.8.6",
+    "@types/tough-cookie": "^4.0.5",
+    "msw": "^2.7.0",
+    "prettier": "^3.3.3",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.3",
+    "vitest": "^4.1.4"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

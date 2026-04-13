@@ -1,0 +1,79 @@
+name: 'Otter.ai to Markdown'
+description: 'Sync Otter.ai meeting transcripts and summaries as structured Markdown files to your repository.'
+author: 'bear@oso.sh'
+
+branding:
+  icon: 'mic'
+  color: 'purple'
+
+inputs:
+  otter-email:
+    description: 'Otter.ai account email address'
+    required: true
+  otter-password:
+    description: 'Otter.ai account password'
+    required: true
+  output-dir:
+    description: 'Output directory for meeting notes (relative to repo root)'
+    required: false
+    default: 'meeting-notes'
+  enable-action-items:
+    description: 'Enable automatic action item extraction from transcripts'
+    required: false
+    default: 'true'
+  lookback-days:
+    description: 'Number of days to look back on first run (no state file)'
+    required: false
+    default: '90'
+  folder-filter:
+    description: 'Otter.ai folder ID to filter speeches (0 = all folders)'
+    required: false
+    default: '0'
+  include-timestamps:
+    description: 'Include per-segment timestamps in transcript output'
+    required: false
+    default: 'true'
+
+outputs:
+  speeches-processed:
+    description: 'Number of speeches successfully processed in this run'
+    value: ${{ steps.sync.outputs.speeches_processed }}
+  files-created:
+    description: 'Total number of Markdown files in the output directory'
+    value: ${{ steps.sync.outputs.files_created }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    - name: Install dependencies
+      shell: bash
+      run: |
+        cd ${{ github.action_path }}
+        npm ci
+
+    - name: Build TypeScript
+      shell: bash
+      run: |
+        cd ${{ github.action_path }}
+        npm run build
+
+    - name: Sync Otter.ai speeches
+      id: sync
+      shell: bash
+      env:
+        OTTER_EMAIL: ${{ inputs.otter-email }}
+        OTTER_PASSWORD: ${{ inputs.otter-password }}
+        OUTPUT_DIR: ${{ inputs.output-dir }}
+        ENABLE_ACTION_ITEMS: ${{ inputs.enable-action-items }}
+        LOOKBACK_DAYS: ${{ inputs.lookback-days }}
+        FOLDER_FILTER: ${{ inputs.folder-filter }}
+        INCLUDE_TIMESTAMPS: ${{ inputs.include-timestamps }}
+        WORKSPACE_DIR: ${{ github.workspace }}
+      run: |
+        cd ${{ github.action_path }}
+        node dist/index.js

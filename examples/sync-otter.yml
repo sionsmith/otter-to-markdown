@@ -1,0 +1,49 @@
+name: Sync Otter.ai Meeting Notes
+
+on:
+  schedule:
+    - cron: '0 18 * * 1-5'  # 6 PM UTC, Monday–Friday
+  workflow_dispatch:         # Allow manual trigger from Actions tab
+
+concurrency:
+  group: otter-sync
+  cancel-in-progress: false  # Never cancel a run already in progress
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # Required to commit new Markdown files
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync Otter.ai Meetings
+        id: otter
+        uses: sionsmith/otter-to-markdown@v1
+        with:
+          otter-email: ${{ secrets.OTTER_EMAIL }}
+          otter-password: ${{ secrets.OTTER_PASSWORD }}
+          output-dir: 'meeting-notes'
+          enable-action-items: 'true'
+          lookback-days: '90'      # Only used on the very first run
+          include-timestamps: 'true'
+
+      - name: Commit and push new notes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if [ -n "$(git status --porcelain)" ]; then
+            DATE=$(date -u +"%Y-%m-%d %H:%M UTC")
+            git commit -m "chore: sync Otter.ai meeting notes — ${DATE}
+
+            Speeches processed: ${{ steps.otter.outputs.speeches-processed }}
+            Total files: ${{ steps.otter.outputs.files-created }}
+            Automated by otter-to-markdown"
+            git push
+          else
+            echo "No new meeting notes to commit"
+          fi

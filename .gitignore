@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+.otter-state.json
+meeting-notes/
+*.js.map
+*.d.ts.map

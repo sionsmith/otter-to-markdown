@@ -1,0 +1,59 @@
+{
+  "speech": {
+    "speech_id": "77NXWSPLSSXQ56JU",
+    "title": "Sprint Retrospective",
+    "summary": "sprint, retrospective, velocity, blockers",
+    "start_time": 1744545600,
+    "end_time": 1744548300,
+    "modified_time": 1744549000,
+    "duration": 2700,
+    "folder": null,
+    "created_at": 1744545600,
+    "download_url": "https://otter.ai/download/77NXWSPLSSXQ56JU",
+    "transcript_updated_at": 1744548400,
+    "speakers": [
+      { "speaker_id": "spk_001", "speaker_name": "Alice Johnson" },
+      { "speaker_id": "spk_002", "speaker_name": "Bob Smith" }
+    ],
+    "word_clouds": ["velocity", "sprint", "blockers"],
+    "live_status": "finished",
+    "public_share_url": null,
+    "deleted": false,
+    "from_shared": false,
+    "transcripts": [
+      {
+        "id": 1,
+        "speech_id": "77NXWSPLSSXQ56JU",
+        "transcript": "Alright, let's kick off the sprint retrospective.",
+        "start_offset": 12000,
+        "end_offset": 16500,
+        "speaker_id": "spk_001",
+        "speaker_model_label": "Speaker 1",
+        "label": null,
+        "created_at": "2026-04-13T14:00:12Z"
+      },
+      {
+        "id": 2,
+        "speech_id": "77NXWSPLSSXQ56JU",
+        "transcript": "We completed 34 story points this sprint. Bob will update the velocity dashboard by Friday.",
+        "start_offset": 25000,
+        "end_offset": 31000,
+        "speaker_id": "spk_002",
+        "speaker_model_label": "Speaker 2",
+        "label": null,
+        "created_at": "2026-04-13T14:00:25Z"
+      },
+      {
+        "id": 3,
+        "speech_id": "77NXWSPLSSXQ56JU",
+        "transcript": "I think the main blocker was the design handoff timing. Alice needs to follow up with the design team.",
+        "start_offset": 942000,
+        "end_offset": 952000,
+        "speaker_id": null,
+        "speaker_model_label": "Speaker 1",
+        "label": null,
+        "created_at": "2026-04-13T14:15:42Z"
+      }
+    ]
+  }
+}

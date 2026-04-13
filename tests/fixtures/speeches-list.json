@@ -1,0 +1,48 @@
+{
+  "speeches": [
+    {
+      "speech_id": "77NXWSPLSSXQ56JU",
+      "title": "Sprint Retrospective",
+      "summary": "sprint, retrospective, velocity, blockers",
+      "start_time": 1744545600,
+      "end_time": 1744548300,
+      "modified_time": 1744549000,
+      "duration": 2700,
+      "folder": null,
+      "created_at": 1744545600,
+      "download_url": "https://otter.ai/download/77NXWSPLSSXQ56JU",
+      "transcript_updated_at": 1744548400,
+      "speakers": [
+        { "speaker_id": "spk_001", "speaker_name": "Alice Johnson" },
+        { "speaker_id": "spk_002", "speaker_name": "Bob Smith" }
+      ],
+      "word_clouds": ["velocity", "sprint", "blockers"],
+      "live_status": "finished",
+      "public_share_url": null,
+      "deleted": false,
+      "from_shared": false
+    },
+    {
+      "speech_id": "A3BKYZ9RSTUVWXYZ",
+      "title": "Client Onboarding",
+      "summary": "onboarding, client, requirements",
+      "start_time": 1744459200,
+      "end_time": 1744462800,
+      "modified_time": 1744463000,
+      "duration": 3600,
+      "folder": 1,
+      "created_at": 1744459200,
+      "download_url": "https://otter.ai/download/A3BKYZ9RSTUVWXYZ",
+      "transcript_updated_at": 1744462900,
+      "speakers": [
+        { "speaker_id": "spk_001", "speaker_name": "Alice Johnson" },
+        { "speaker_id": "spk_003", "speaker_name": "Charlie Davis" }
+      ],
+      "word_clouds": ["requirements", "timeline", "budget"],
+      "live_status": "finished",
+      "public_share_url": null,
+      "deleted": false,
+      "from_shared": false
+    }
+  ]
+}

@@ -181,6 +181,10 @@ async function processSpeech(
   // Extract keywords and action items
   const keywords = extractKeywords(detail.summary ?? speech.summary);
   const actionItems = config.enableActionItems ? extractActionItems(parsedTranscript) : [];
+  const startTime = normalizeEpochSeconds(detail.start_time, speech.start_time);
+  const duration = detail.duration || speech.duration || 0;
+  const endTime = normalizeEpochSeconds(detail.end_time, speech.end_time);
+  const effectiveEndTime = endTime > startTime ? endTime : startTime + duration;
   const speakers = Array.from(
     new Set(
       [
@@ -197,9 +201,9 @@ async function processSpeech(
         speech.title ||
         `Untitled — ${new Date(speech.start_time * 1000).toISOString()}`,
       speechId: detail.speech_id || stableSpeechId,
-      startTime: new Date(detail.start_time * 1000).toISOString(),
-      endTime: new Date(detail.end_time * 1000).toISOString(),
-      duration: detail.duration,
+      startTime: new Date(startTime * 1000).toISOString(),
+      endTime: new Date(effectiveEndTime * 1000).toISOString(),
+      duration,
       speakers,
       keywords,
       folder: detail.folder === null ? null : (folderNames.get(detail.folder) ?? null),
@@ -213,7 +217,7 @@ async function processSpeech(
   const hash = stateManager.createHash(markdown);
 
   // Determine file path
-  const startDate = new Date(detail.start_time * 1000);
+  const startDate = new Date(startTime * 1000);
   const outputDir = path.join(config.workspaceDir, config.outputDir);
   const datePath = createDatePath(startDate, outputDir);
   const filename = createFilename(note.metadata.title, note.metadata.speechId);
@@ -243,6 +247,10 @@ async function processSpeech(
     filePath,
     hash,
   };
+}
+
+function normalizeEpochSeconds(value: number | undefined, fallback: number): number {
+  return value && value > 0 ? value : fallback;
 }
 
 async function loadFolderNames(
